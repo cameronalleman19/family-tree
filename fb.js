@@ -3,7 +3,7 @@ import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} f
 import {getFirestore,collection,query,where,onSnapshot,addDoc,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js';
 
 const CFG={apiKey:"AIzaSyDT3qdNbgQdpZstNZlY0eFJRrY2pdeYrVk",authDomain:"alleman-family-tree.firebaseapp.com",projectId:"alleman-family-tree",storageBucket:"alleman-family-tree.firebasestorage.app",messagingSenderId:"1022595291985",appId:"1:1022595291985:web:91b43e53c1afe916675170"};
-const ADMIN=[];
+const ADMIN=['T2OalBl5TDOrGOXsVCITEX1Clhy1'];
 const app=initializeApp(CFG),auth=getAuth(app),db=getFirestore(app);
 const $=i=>document.getElementById(i);
 const esc=t=>{const d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML};
