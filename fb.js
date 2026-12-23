@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js';
-import {getFirestore,collection,query,where,onSnapshot,addDoc,deleteDoc,doc} from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js';
+import {getFirestore,collection,query,where,onSnapshot,addDoc,deleteDoc,doc,getDocs} from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js';
 
 const CFG={apiKey:"AIzaSyDT3qdNbgQdpZstNZlY0eFJRrY2pdeYrVk",authDomain:"alleman-family-tree.firebaseapp.com",projectId:"alleman-family-tree",storageBucket:"alleman-family-tree.firebasestorage.app",messagingSenderId:"1022595291985",appId:"1:1022595291985:web:91b43e53c1afe916675170"};
 const ADMIN=['T2OalBl5TDOrGOXsVCITEX1Clhy1'];
@@ -22,7 +22,7 @@ const drawBar=()=>{
   if($('fbin'))$('fbin').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(e=>alert(e.code==='auth/popup-blocked'?'Your browser blocked the sign-in window. Allow pop-ups for this page and try again.':'Sign-in did not go through. '+(e.message||'')));
   if($('fbout'))$('fbout').onclick=()=>signOut(auth);
 };
-onAuthStateChanged(auth,u=>{me=u||null;drawBar();paint()});
+onAuthStateChanged(auth,u=>{me=u||null;drawBar();relabel();paint()});
 drawBar();
 
 /* ---- per-person subscriptions ---- */
@@ -85,3 +85,27 @@ document.addEventListener('click',async e=>{
   if(b.textContent==='Remove'){b.textContent='Remove for good?';return}
   try{await deleteDoc(doc(db,b.dataset.kind,b.dataset.id))}catch(x){say('Could not remove it.')}
 });
+
+/* ---- corrections review, admin only ---- */
+const nameOf=k=>(window.FTNAME?window.FTNAME(k):k);
+const relabel=()=>{
+  if(!isAdmin()||$('fbrev'))return;
+  const b=document.createElement('button');b.id='fbrev';b.textContent='Corrections';
+  b.onclick=openRev;bar.appendChild(b);
+};
+const sheet=()=>{
+  let el=$('fbsheet');
+  if(!el){el=document.createElement('div');el.id='fbsheet';el.innerHTML='<div class="fbsin"><button id="fbsx" aria-label="Close">&times;</button><div id="fbsb"></div></div>';
+    document.body.appendChild(el);el.onclick=e=>{if(e.target===el||e.target.id==='fbsx')el.style.display='none'}}
+  return el;
+};
+async function openRev(){
+  const el=sheet();el.style.display='block';$('fbsb').innerHTML='<p>Looking…</p>';
+  try{
+    const [fx,st]=await Promise.all([getDocs(collection(db,'fixes')),getDocs(collection(db,'stories'))]);
+    const f=fx.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));
+    const t=st.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0)).slice(0,25);
+    $('fbsb').innerHTML=`<h2>Corrections</h2>${f.length?`<ul class="nt">${f.map(x=>`<li><p><b>${esc(nameOf(x.person))}</b> <small>(${esc(x.person)})</small></p><p>${esc(x.text)}</p><small>From ${esc(x.who||'someone')}${x.at?' · '+when(x.at):''}</small> <button class="fbdel" data-kind="fixes" data-id="${esc(x.id)}">Remove</button></li>`).join('')}</ul>`:'<p class="q">Nothing waiting.</p>'}
+      <h2>Latest stories</h2>${t.length?`<ul class="nt">${t.map(x=>`<li><p><b>${esc(nameOf(x.person))}</b></p><p>${esc(x.text)}</p><small>Told by ${esc(x.who||'someone')}${x.at?' · '+when(x.at):''}</small></li>`).join('')}</ul>`:'<p class="q">None yet.</p>'}`;
+  }catch(e){$('fbsb').innerHTML='<p class="q">Could not read them. '+esc(e.message||'')+'</p>'}
+}
