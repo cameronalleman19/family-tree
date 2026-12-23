@@ -46,6 +46,13 @@ nav{display:flex;overflow-x:auto;gap:4px;margin-top:10px}nav a{flex:none;padding
 </style>
 <section id="tree" class="w">
 <div class="bar"><div class="key"><span class="tag confirmed">Confirmed</span><span class="tag likely">Likely</span><span class="tag unproven">Unproven</span><span>Drag to move, scroll to zoom, select anyone for their story.</span></div><div class="zoom"><select id="ng" aria-label="Generations shown"><option value="13" selected>All 13 generations</option><option value="8">8 generations</option><option value="5">5 generations</option></select> <button id="zo" aria-label="Zoom out">−</button> <button id="zi" aria-label="Zoom in">+</button> <button id="zf" class="fit">Fit</button></div></div>
+<details class="howsure"><summary>How sure is any of this?</summary>
+<p>Every person here carries one of three labels, and they mean quite different things.</p>
+<p><span class="tag confirmed">Confirmed</span> A record or a living relative puts it beyond doubt &mdash; a census page, a gravestone, a draft card, a marriage licence that names the parents, or someone in the family who was there.</p>
+<p><span class="tag likely">Likely</span> The records line up but nothing names the link outright. Right name, right place, right years, and nobody else it could plausibly be. Most of these will hold. Some will not.</p>
+<p><span class="tag unproven">Unproven</span> It came from another researcher's tree and has not been checked against an original record. Treat it as a lead, not a fact.</p>
+<p><b>If you knew these people, you know more than the records do.</b> Open anyone and use the box at the foot of their card to say what is wrong and how you know it &mdash; a family bible, a funeral card, or simply having been there. Nothing you send changes the tree by itself; it gets checked against the records first, and the people who are only <i>likely</i> or <i>unproven</i> are exactly the ones worth correcting.</p>
+</details>
 <div id="pan"><svg id="fan" role="group" aria-label="Fan chart of ancestors. Drag to move, scroll to zoom."><g id="vp"></g></svg></div>
 <div class="deep"><h2>The longest line so far</h2><p>Thirteen generations, from Cameron through his mother's family to a village in Germany. Every link back to Nicholas Stoltzfus now has a record behind it.</p><ol id="deep"></ol></div>
 <div class="gens" id="gens"></div></section>
@@ -66,6 +73,7 @@ nav{display:flex;overflow-x:auto;gap:4px;margin-top:10px}nav a{flex:none;padding
 
 <style>.nums{display:flex;flex-wrap:wrap;gap:16px 56px;margin:20px 0 32px}.nums b{display:block;font:600 72px/1 "Grenze Gotisch",serif;color:var(--red)}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:36px}.two ul{padding-left:20px;margin:10px 0}.two li{margin-bottom:10px;max-width:62ch}
 #fbsheet{display:none;position:fixed;inset:0;background:rgba(20,18,15,.55);z-index:90;overflow:auto;padding:4vh 4vw}.fbsin{background:var(--pg,#fdfbf6);max-width:720px;margin:0 auto;padding:28px 30px 40px;border-radius:4px;position:relative}#fbsx{position:absolute;top:10px;right:14px;font-size:26px;background:none;border:0;cursor:pointer;line-height:1}#fbrev{margin-left:8px}
+.howsure{margin:14px 0 2px;border:1px solid var(--line);border-radius:4px;padding:0 16px;background:color-mix(in oklab,var(--bg) 92%,var(--ink))}.howsure summary{cursor:pointer;padding:12px 0;font-weight:600}.howsure[open] summary{margin-bottom:2px}.howsure p{max-width:68ch;margin:10px 0;font-size:15.5px;line-height:1.6}.howsure .tag{margin-right:6px;vertical-align:1px}
 .sib{margin:0 0 14px;padding-left:20px}.sib li{margin:3px 0}
 .fbbar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.fbbar img{width:26px;height:26px;border-radius:50%}.fbbar span{font-size:15px;opacity:.9}.fbbar button{cursor:pointer;border-radius:999px;border:1px solid #ffffff55;background:#ffffff1a;color:inherit;padding:6px 14px;font:inherit}
 .fbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:14px}.fbgrid figure{margin:0}.fbgrid img{width:100%;border-radius:8px;display:block}.fbgrid figcaption{font-size:14px;margin-top:4px}.fbgrid small{display:block;color:var(--mute)}
