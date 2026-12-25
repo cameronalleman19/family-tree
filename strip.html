@@ -4,5 +4,5 @@
 const q=new URLSearchParams(location.hash.slice(1)),m=document.querySelector('main'),g=(k,d)=>+(q.get(k)||d);
 m.style.gridTemplateColumns=`repeat(${g('c',1)},1fr)`;
 (q.get('n')||'').split(',').forEach((n,i)=>{const d=document.createElement('div');d.style.height=g('h',100)+'px';d.innerHTML='<b></b><img alt="">';d.firstChild.textContent=n;const im=d.lastChild;let k=0;const z=q.get('z')||'1200';
-im.style.cssText=`width:${g('w',1880)}px;left:${-g('x',0)}px;top:${-g('t',60)}px`;const u=()=>`https://archive.org/download/${encodeURIComponent(q.get('r'))}/page/n${+n}_w${+z+k*20}.jpg`;im.onerror=()=>{if(k++<4)setTimeout(()=>im.src=u(),700)};setTimeout(()=>im.src=u(),i*250);m.append(d)});
+im.style.cssText=`width:${g('w',1880)}px;left:${-g('x',0)}px;top:${-g('t',60)}px`;const u=()=>q.get('f')?`https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Pennsylvania/43290879-Pennsylvania-${n.split('.')[0].padStart(6,'0')}/43290879-Pennsylvania-${n.split('.')[0].padStart(6,'0')}-${(n.split('.')[1]||'2').padStart(4,'0')}.jpg`:q.get('d')?`https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/${q.get('d')}${n.padStart(5,'0')}.jpg`:`https://archive.org/download/${encodeURIComponent(q.get('r'))}/page/n${+n}_w${+z+k*20}.jpg`;im.onerror=()=>{if(k++<4)setTimeout(()=>im.src=u(),700)};setTimeout(()=>im.src=u(),i*250);m.append(d)});
 </script>
