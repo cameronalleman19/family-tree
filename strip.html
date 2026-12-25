@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Census frames</title>
+<style>body{margin:0;background:#111;color:#fff;font:14px sans-serif}div{position:relative;overflow:hidden;border-bottom:3px solid #e33}img{position:absolute}b{position:absolute;z-index:2;background:#e33;padding:2px 6px}main{display:grid}</style><main></main>
+<script>
+const q=new URLSearchParams(location.hash.slice(1)),m=document.querySelector('main'),g=(k,d)=>+(q.get(k)||d);
+m.style.gridTemplateColumns=`repeat(${g('c',1)},1fr)`;
+(q.get('n')||'').split(',').forEach((n,i)=>{const d=document.createElement('div');d.style.height=g('h',100)+'px';d.innerHTML='<b></b><img alt="">';d.firstChild.textContent=n;const im=d.lastChild;let k=0;const z=q.get('z')||'1200';
+im.style.cssText=`width:${g('w',1880)}px;left:${-g('x',0)}px;top:${-g('t',60)}px`;const u=()=>`https://archive.org/download/${encodeURIComponent(q.get('r'))}/page/n${+n}_w${+z+k*20}.jpg`;im.onerror=()=>{if(k++<4)setTimeout(()=>im.src=u(),700)};setTimeout(()=>im.src=u(),i*250);m.append(d)});
+</script>
