@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Census page</title><style>body{margin:0;background:#111;color:#eee;font:14px system-ui}img{display:block}p{margin:8px}</style></head><body><p id="m">Loading</p><script>
+// Shows a National Archives census scan. #y=1950|1940 & p=path under the bucket & w=display width & x,y0=scroll offset
+const q=new URLSearchParams(location.hash.slice(1)),y=q.get('y'),p=q.get('p')||'',m=document.getElementById('m');
+if(!/^(1940|1950)$/.test(y)||!/^[\w\-;.\/]+\.jpg$/.test(p))m.textContent='No page given';
+else{const i=new Image();i.alt=y+' census page';i.onload=()=>{m.remove();const w=+q.get('w')||i.naturalWidth;i.style.width=w+'px';document.body.append(i);scrollTo(+q.get('x')||0,+q.get('t')||0)};i.onerror=()=>m.textContent='That page did not load';i.src=`https://nara-${y}-census.s3.us-east-2.amazonaws.com/${p}`}
+addEventListener('hashchange',()=>location.reload());
+</script></body></html>
